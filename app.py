@@ -27,6 +27,11 @@ def embed_page():
     for asset in ("hero.webp", "before.webp", "after.webp"):
         uri = "data:image/webp;base64," + b64encode((root / "assets" / asset).read_bytes()).decode("ascii")
         css = css.replace("assets/" + asset, uri)
+    for number in range(1, 5):
+        for ext, mime in (("webp", "image/webp"), ("mp4", "video/mp4")):
+            path = f"assets/reel{number}.{ext}"
+            data = b64encode((root / path).read_bytes()).decode("ascii")
+            html = html.replace(path, f"data:{mime};base64,{data}")
     return html.replace('<link rel="stylesheet" href="style.css">', "<style>" + css + "</style>").replace('<script src="app.js" defer></script>', "").replace("</body>", "<script>" + script + "</script></body>")
 
 st.html("""

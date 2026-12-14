@@ -33,3 +33,10 @@ document.getElementById("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(document.getElementById("summary").textContent); feedback.textContent="Copied to clipboard."; }
   catch { feedback.textContent="Clipboard unavailable. Select and copy the request text instead."; }
 });
+
+const films = document.querySelectorAll('.reels video');
+for (const film of films) {
+  film.addEventListener('play', () => {
+    for (const other of films) if (other !== film) other.pause();
+  });
+}
