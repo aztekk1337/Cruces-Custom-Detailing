@@ -40,3 +40,75 @@ for (const film of films) {
     for (const other of films) if (other !== film) other.pause();
   });
 }
+
+const byId=id=>document.getElementById(id);
+const menu=byId('menu');
+function closeNav(){menu.setAttribute('aria-expanded','false')}
+menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))closeNav()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeNav();menu.focus()}});
+const hero=byId('showcase'), motion=byId('motion');
+hero.src=films[0].src;
+hero.muted=true;
+let automatic=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function syncMotion(){
+ motion.textContent=hero.paused?'▶':'Ⅱ';
+ motion.setAttribute('aria-label',(hero.paused?'Play':'Pause')+' background video');
+}
+hero.onplay=hero.onpause=syncMotion;
+function startHero(){hero.play().catch(syncMotion)}
+motion.onclick=()=>{automatic=hero.paused;automatic?startHero():hero.pause()};
+for(const film of films){
+ const box=document.createElement('div'), btn=document.createElement('button');
+ box.className='frame';film.before(box);box.append(film,btn);
+ btn.className='playfilm';btn.textContent='▶';
+ btn.setAttribute('aria-label','Play '+film.getAttribute('aria-label'));
+ film.controls=false;
+ btn.onclick=()=>{film.controls=true;film.play().catch(()=>{film.controls=true;btn.hidden=true})};
+ film.addEventListener('play',()=>{btn.hidden=true;hero.pause()});
+ film.addEventListener('ended',()=>{btn.hidden=false;film.controls=false});
+}
+if('IntersectionObserver' in window){
+ const watcher=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.target===hero){if(!entry.isIntersecting)hero.pause();else if(automatic&&[...films].every(f=>f.paused))startHero()}
+ else if(entry.isIntersecting){entry.target.classList.add('inview');watcher.unobserve(entry.target)}
+ }),{threshold:.08});
+ watcher.observe(hero);document.querySelectorAll('.section-head,.service,.quote-copy').forEach(el=>watcher.observe(el));
+}else if(automatic)startHero();
+const guide=byId('guide'), aim=byId('aim'), state=byId('state'), advice=byId('advice');
+state.innerHTML=byId('condition').innerHTML;
+guide.onchange=()=>advice.hidden=true;
+guide.onsubmit=e=>{
+ e.preventDefault();
+ const choice=aim.selectedIndex===4?3:aim.selectedIndex===3?2:aim.selectedIndex===1?0:state.selectedIndex<=2?2:1;
+ const option=form.elements.service[choice];
+ advice.querySelector('strong').textContent=option.value;
+ advice.querySelector('p').textContent=[
+ 'Ask for a paint assessment to see which marks can be polished out safely. Deep scratches may need other work.',
+ 'Ask about a coating for easier washing and a glossy finish. The detailer can check whether polishing is needed first.',
+ 'Start with a paint assessment. Polishing can reduce visible swirls before a coating protects the prepared finish.',
+ 'Start with a full detail for the interior and exterior. Mention any paint concerns separately.'
+ ][choice];
+ advice.hidden=false;
+ advice.querySelector('a').onclick=()=>{option.checked=true;byId('condition').value=state.value;byId('result').hidden=true};
+ advice.scrollIntoView({block:'nearest'});
+};
+const photos=byId('photos'), thumbs=byId('thumbs'), note=byId('photoNote');
+photos.onchange=()=>{
+ let skipped=0;
+ for(const file of photos.files){
+ if(thumbs.childElementCount>=3||!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10000000){skipped++;continue}
+ const tile=document.createElement('div'),img=new Image(),remove=document.createElement('button');
+ tile.className='thumb';img.alt='Vehicle preview';img.src=URL.createObjectURL(file);
+ remove.type='button';remove.textContent='Remove';
+ remove.onclick=()=>{URL.revokeObjectURL(img.src);tile.remove();thumbs.hidden=!thumbs.childElementCount;byId('result').hidden=true};
+ img.onerror=()=>{remove.onclick();note.textContent='Unable to preview this image. Try a JPG.'};
+ tile.append(img,remove);thumbs.append(tile);
+ }
+ photos.value='';thumbs.hidden=!thumbs.childElementCount;
+ note.textContent=skipped?'Some files skipped. Use up to 3 JPG, PNG or WebP images, 10 MB each.':'Preview only. Photos stay on this device.';
+};
+form.addEventListener('submit',()=>{
+ if(thumbs.childElementCount)byId('summary').textContent+='\nPhotos previewed locally: '+thumbs.childElementCount+' (not attached)';
+ byId('result').scrollIntoView({block:'nearest'});
+});

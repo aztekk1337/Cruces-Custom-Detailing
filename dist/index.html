@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Private design concept for Cruces Custom Detailing, showcasing paint correction and ceramic coatings.">
+<meta name="description" content="Design concept for Cruces Custom Detailing, showcasing paint correction and ceramic coatings.">
 <title>Cruces Custom Detailing | Website Concept</title>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
 <body>
-<div class="preview">Private website concept by Aztekk Digital · Video gallery and quote preview</div>
-<header class="nav"><a href="#" class="brand"><span class="mark">CCD</span><span>CRUCES CUSTOM<br><small>DETAILING</small></span></a><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#transform">Our work</a><a href="#quote" class="button compact">Get a quote</a></nav></header>
+<div class="preview">Aztekk Digital prototype · No bookings or payments</div>
+<header class="nav"><a href="#" class="brand"><span class="mark">CCD</span><span>CRUCES CUSTOM<br><small>DETAILING</small></span></a><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button><nav aria-label="Main navigation" id="links"><a href="#services">Services</a><a href="#transform">Our work</a><a href="#finder">Service finder</a><a href="#faq">FAQ</a></nav><a href="#quote" class="button compact">Get a quote</a></header>
 <main>
 <section class="hero">
-<div class="hero-inner">
+<video id="showcase" muted playsinline loop aria-hidden="true" poster="assets/reel4.webp"></video><div class="hero-inner">
 <p class="eyebrow">LAS CRUCES, NEW MEXICO</p>
-<h1>Beyond clean.<br><em>Built to shine.</em></h1>
-<p>Bring out the best in your vehicle with paint correction, ceramic coatings and full detailing. More than a wipe down — a transformation.</p>
-<div class="hero-actions"><a class="button" href="#quote">Request a custom quote</a><a class="button outline" href="#transform">Watch our work</a></div>
+<h1>Paint correction<br><em>&amp; ceramic coatings</em></h1>
+<p>A wipe-down won’t fix swirl marks. See what the inspection light reveals.</p>
+<a class="filmLink" href="#transform">See the inspection video <span>↘</span></a>
 </div>
-<div class="hero-caption">Illustrative vehicle photography</div>
+<button id="motion" aria-label="Play background video">▶</button>
 </section>
 <section class="intro wrap" id="services">
 <div class="section-head"><div><p class="eyebrow">THE SPECIALTIES</p><h2>Restore. Protect. Refine.</h2></div><p>Choose the right care for your vehicle, from recovering paint clarity to protecting a fresh finish.</p></div>
 <div class="cards">
 <article class="service"><div class="service-img correction"></div><div class="service-body"><h3>Paint correction</h3><p>Address visible swirls, haze and light imperfections to reveal a clearer, glossier finish.</p><a class="text-link" href="#quote" data-service="Paint correction">Request a correction quote</a></div></article>
-<article class="service"><div class="service-img ceramic"></div><div class="service-body"><h3>Ceramic coatings</h3><p>Explore protective coating options for a slick, glossy finish that's easier to maintain.</p><a class="text-link" href="#quote" data-service="Ceramic coating">Request a coating quote</a></div></article>
+<article class="service"><div class="service-img ceramic"></div><div class="service-body"><h3>Ceramic coatings</h3><p>Add gloss and help water bead off for easier washing. Coating won’t erase existing scratches.</p><a class="text-link" href="#quote" data-service="Ceramic coating">Request a coating quote</a></div></article>
 <article class="service"><div class="service-img detail"></div><div class="service-body"><h3>Full detailing</h3><p>A comprehensive approach to refreshing your vehicle's appearance, inside and out.</p><a class="text-link" href="#quote" data-service="Full detail">Request a detailing quote</a></div></article>
 </div>
 </section>
@@ -42,11 +42,19 @@
 <div class="comparison" id="comparison">
 <div class="compare-layer after"></div><div class="compare-layer before"></div><span class="tag before-tag">BEFORE</span><span class="tag after-tag">AFTER</span><span class="handle" aria-hidden="true"><b>‹ ›</b></span><input id="comparison-range" type="range" min="0" max="100" value="50" aria-label="Before and after comparison">
 </div>
-<p class="note">Illustrative paint-correction comparison, not an actual Cruces Custom Detailing customer vehicle. </p>
+<p class="note">Illustration only. This comparison is not a client vehicle.</p>
 </section>
+<section id="finder" class="wrap finder">
+<div class="section-head"><div><p class="eyebrow">SERVICE FINDER</p><h2>What does your car <em>need?</em></h2></div><p>Choose a goal and describe your paint. You can change the suggested service in the quote preview.</p></div>
+<form id="guide">
+<label>My main goal<select id="aim" required><option value="">Choose a goal</option><option>Remove swirls and haze</option><option>Protect the finish</option><option>Correct and protect</option><option>Refresh the interior and exterior</option></select></label>
+<label>My paint looks<select id="state" required></select></label>
+<button class="button">Suggest a service</button>
+<div hidden id="advice" aria-live="polite"><strong></strong><p></p><a class="text-link" href="#quote">Use in quote preview →</a></div>
+</form></section>
 <section class="quote-section" id="quote">
 <div class="wrap quote-layout">
-<div class="quote-copy"><p class="eyebrow">YOUR VEHICLE. YOUR GOALS.</p><h2>Let's find your<br><em>next transformation.</em></h2><p>Tell us a few things about your vehicle. In the finished site, this helps the detailing team understand your needs before providing a custom quote.</p><div class="mini-list"><div><b>1</b> Choose a service</div><div><b>2</b> Describe your vehicle</div><div><b>3</b> Preview your request</div></div><p class="note">No fixed pricing is assumed. Final scope and price would be confirmed by the detailer.</p></div>
+<div class="quote-copy"><p class="eyebrow">YOUR VEHICLE. YOUR GOALS.</p><h2>Let's find your<br><em>next transformation.</em></h2><p>Describe your vehicle and the finish you want. Preview the details you’d share with the team.</p><div class="mini-list"><div><b>1</b> Choose a service</div><div><b>2</b> Describe your vehicle</div><div><b>3</b> Preview your request</div></div><p class="note">The detailer confirms pricing after reviewing your vehicle.</p></div>
 <form id="quote-form" class="quote-form"><h3>Build your quote request</h3><p class="note">Interactive demo only — nothing is sent.</p>
 <fieldset><legend>What are you interested in?</legend><div class="choices">
 <label><input type="radio" name="service" value="Paint correction" required><span>Paint correction</span></label>
@@ -57,12 +65,15 @@
 <div class="form-row"><label>Vehicle type<select id="vehicle" required><option value="">Select a vehicle</option><option>Coupe / sedan</option><option>SUV / crossover</option><option>Truck</option><option>Van / other</option></select></label><label>Paint condition<select id="condition" required><option value="">Select a condition</option><option>Light swirls / haze</option><option>Noticeable scratches / swirls</option><option>Good condition — want protection</option><option>Not sure</option></select></label></div>
 <label>Vehicle year, make &amp; model <span class="optional">(optional)</span><input id="model" maxlength="100" placeholder="e.g. 2022 Chevrolet Camaro"></label>
 <label>What would you like improved? <span class="optional">(optional)</span><textarea id="goals" maxlength="500" rows="3" placeholder="Tell us what you're looking for..."></textarea></label>
+<label>Vehicle photos <span class="optional">(optional, up to 3)</span><input type="file" id="photos" accept="image/jpeg,image/png,image/webp" multiple></label>
+<small id="photoNote" role="status">Preview only. Photos stay on this device.</small><div id="thumbs" hidden></div>
 <button class="button wide" type="submit">Preview my request</button><div id="result" hidden aria-live="polite"><h4>Your quote request preview</h4><pre id="summary"></pre><button id="copy" class="button outline wide" type="button">Copy request</button><p id="feedback" class="note" role="status"></p></div></form>
 </div></section>
-<section class="wrap faq"><p class="eyebrow">GOOD TO KNOW</p><h2>Before your appointment.</h2>
+<section id="faq" class="wrap faq"><p class="eyebrow">GOOD TO KNOW</p><h2>Before your appointment.</h2><details class="local"><summary>Where do you work?</summary><p>Based in Las Cruces, New Mexico. Confirm the service location with the detailer before booking.</p></details>
 <details><summary>What's the difference between correction and coating?</summary><p>Correction focuses on improving the paint's appearance. A coating focuses on protecting the prepared finish and making maintenance easier. The best approach depends on the condition of the car and your goals.</p></details>
 <details><summary>How much will my vehicle cost?</summary><p>Pricing depends on the vehicle, its condition, and the selected service. Submit a quote request for the detailer to review once the final website is connected.</p></details>
 <details><summary>Can I combine correction and ceramic coating?</summary><p>Yes, the quote tool lets you express interest in both. The detailer can evaluate what preparation and protection options make sense for the vehicle.</p></details></section>
 </main>
-<footer><div class="wrap footer-inner"><div><strong>CRUCES CUSTOM DETAILING</strong><p>Las Cruces, New Mexico</p></div><a href="#quote" class="button outline">Explore quote tool</a><p>Private design concept by Aztekk Digital. Not a live business booking site.</p></div></footer>
+<footer><div class="wrap footer-inner"><div><strong>CRUCES CUSTOM DETAILING</strong><p>Las Cruces, New Mexico</p></div><a href="#quote" class="button outline">Explore quote tool</a><p>Design concept by Aztekk Digital. Not a live business booking site.</p></div></footer>
 </body></html>
+
