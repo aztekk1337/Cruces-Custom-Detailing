@@ -35,7 +35,19 @@ st.html("""
 [data-testid="stToolbar"]{display:none!important}
 .stMainBlockContainer{max-width:none!important;padding:0!important}
 [data-testid="stVerticalBlock"]{gap:0!important}
-[data-testid="stIFrame"],[data-testid="stIframe"]{width:100%!important;height:100dvh!important;border:none!important;display:block}
+/* The iframe lives inside Streamlit Cloud's own iframe. On iOS, dynamic
+   viewport units in that nested context can undershoot the visible area.
+   Fill the containing viewport instead, with one scrollable website frame. */
+html,body,#root,[data-testid="stAppViewContainer"],[data-testid="stMain"]{
+  height:100%!important;overflow:hidden!important;
+}
+[data-testid="stIFrame"],[data-testid="stIframe"]{
+  position:fixed!important;inset:0!important;
+  width:100%!important;height:100%!important;
+  min-height:100%!important;max-height:none!important;
+  border:0!important;margin:0!important;display:block!important;
+  z-index:2;
+}
 </style>
 """)
 st.iframe(embed_page(), height=900, alt="Cruces Custom Detailing website concept")
