@@ -76,7 +76,6 @@ if('IntersectionObserver' in window){
  watcher.observe(hero);document.querySelectorAll('.section-head,.service,.quote-copy').forEach(el=>watcher.observe(el));
 }else if(automatic)startHero();
 const guide=byId('guide'), aim=byId('aim'), state=byId('state'), advice=byId('advice');
-state.innerHTML=byId('condition').innerHTML;
 guide.onchange=()=>advice.hidden=true;
 guide.onsubmit=e=>{
  e.preventDefault();
@@ -97,7 +96,7 @@ guide.onsubmit=e=>{
  }[service];
  advice.hidden=false;
  advice.querySelector('a').onclick=()=>{option.checked=true;byId('condition').value=state.value;byId('result').hidden=true};
- advice.scrollIntoView({block:'nearest'});
+ advice.scrollIntoView({block:'center'});
 };
 const photos=byId('photos'), thumbs=byId('thumbs'), note=byId('photoNote');
 photos.onchange=()=>{
@@ -116,5 +115,5 @@ photos.onchange=()=>{
 };
 form.addEventListener('submit',()=>{
  if(thumbs.childElementCount)byId('summary').textContent+='\nPhotos previewed locally: '+thumbs.childElementCount+' (not attached)';
- byId('result').scrollIntoView({block:'nearest'});
+ byId('result').scrollIntoView({block:'start'});
 });
