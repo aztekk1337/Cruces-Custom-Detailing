@@ -72,3 +72,10 @@ footer{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .hero-inner>p:not(.eyebrow){width:100%;margin:16px 0;font-size:16px}
 .filmLink{font-size:15px}
 }
+
+/* Draw controls without relying on device symbol fonts. */
+#motion,.playfilm,.filmLink span{font-size:0}
+#motion:before,.playfilm:before{content:"";display:inline-block;vertical-align:middle;border-left:14px solid currentColor;border-block:9px solid transparent;margin-left:3px}
+#motion[aria-label^="Pause"]:before{width:5px;height:16px;border-block:none;border-inline:4px solid currentColor;margin:0}
+.filmLink span{width:11px;height:11px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 3px 5px}
+.filmLink{min-height:44px}
