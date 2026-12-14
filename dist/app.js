@@ -19,7 +19,7 @@ form.addEventListener("submit", event => {
     "CRUCES CUSTOM DETAILING — SAMPLE QUOTE REQUEST",
     "Service: " + service,
     "Vehicle: " + document.getElementById("vehicle").value,
-    "Paint condition: " + document.getElementById("condition").value,
+    "Main concern: " + document.getElementById("condition").value,
     ...(model ? ["Model: " + model] : []),
     ...(goals ? ["Goals: " + goals] : []),
     "Demo only. No request was sent. Pricing to be confirmed by the business."
@@ -80,15 +80,21 @@ state.innerHTML=byId('condition').innerHTML;
 guide.onchange=()=>advice.hidden=true;
 guide.onsubmit=e=>{
  e.preventDefault();
- const choice=aim.selectedIndex===4?3:aim.selectedIndex===3?2:aim.selectedIndex===1?0:state.selectedIndex<=2?2:1;
- const option=form.elements.service[choice];
- advice.querySelector('strong').textContent=option.value;
- advice.querySelector('p').textContent=[
- 'Ask for a paint assessment to see which marks can be polished out safely. Deep scratches may need other work.',
- 'Ask about a coating for easier washing and a glossy finish. The detailer can check whether polishing is needed first.',
- 'Start with a paint assessment. Polishing can reduce visible swirls before a coating protects the prepared finish.',
- 'Start with a full detail for the interior and exterior. Mention any paint concerns separately.'
- ][choice];
+ const needsCorrection = ['Light swirls / haze','Noticeable scratches / swirls'].includes(state.value);
+ const service = {
+   'Refresh the interior and exterior': 'Full detail',
+   'Remove swirls and haze': 'Paint correction',
+   'Protect the finish': needsCorrection ? 'Correction + coating' : 'Ceramic coating',
+   'Correct and protect': 'Correction + coating'
+ }[aim.value];
+ const option = [...form.elements.service].find(input => input.value === service);
+ advice.querySelector('strong').textContent=service;
+ advice.querySelector('p').textContent={
+   'Full detail': 'Start with a full interior and exterior detail. Let us know which areas need extra attention. No coating is required.',
+   'Paint correction': 'Ask for a paint assessment to see which marks can be polished out safely. Deep scratches may need other work.',
+   'Ceramic coating': 'Ask about a coating for easier washing and a glossy finish. The detailer can check whether polishing is needed first.',
+   'Correction + coating': 'Start with a paint assessment. Polishing can reduce visible swirls before a coating protects the prepared finish.'
+ }[service];
  advice.hidden=false;
  advice.querySelector('a').onclick=()=>{option.checked=true;byId('condition').value=state.value;byId('result').hidden=true};
  advice.scrollIntoView({block:'nearest'});
