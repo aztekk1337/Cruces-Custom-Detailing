@@ -1,6 +1,4 @@
 "use strict";
-const range = document.getElementById("comparison-range");
-range.addEventListener("input", () => document.getElementById("comparison").style.setProperty("--split", range.value + "%"));
 const form = document.getElementById("quote-form");
 for (const link of document.querySelectorAll("[data-service]")) {
   link.addEventListener("click", () => {
@@ -47,17 +45,29 @@ function closeNav(){menu.setAttribute('aria-expanded','false')}
 menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'));
 document.addEventListener('click',e=>{if(!menu.contains(e.target))closeNav()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeNav();menu.focus()}});
-const hero=byId('showcase'), motion=byId('motion');
-hero.src=films[0].src;
-hero.muted=true;
-let automatic=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-function syncMotion(){
- motion.textContent=hero.paused?'▶':'Ⅱ';
- motion.setAttribute('aria-label',(hero.paused?'Play':'Pause')+' background video');
+
+const clips=byId('clips'), [prev,next]=document.querySelectorAll('.film-nav button');
+const cards=[...clips.querySelectorAll('figure')];
+function currentClip(){
+ const step=cards[1].offsetLeft-cards[0].offsetLeft;
+ return Math.min(cards.length-1,Math.max(0,Math.round(clips.scrollLeft/step)||0));
 }
-hero.onplay=hero.onpause=syncMotion;
-function startHero(){hero.play().catch(syncMotion)}
-motion.onclick=()=>{automatic=hero.paused;automatic?startHero():hero.pause()};
+function updateClips(){
+ const i=clips.scrollLeft+clips.clientWidth>=clips.scrollWidth-2?cards.length-1:currentClip();
+ prev.disabled=clips.scrollLeft<2;
+ next.disabled=i===cards.length-1;
+ document.querySelector('.film-nav span').textContent=(i+1)+' / '+cards.length;
+}
+function moveClip(dir){
+ const i=dir<0&&next.disabled?cards.length-1:currentClip();
+ const target=cards[i+dir];
+ if(target)clips.scrollTo({left:target.offsetLeft-cards[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+prev.onclick=()=>moveClip(-1);
+next.onclick=()=>moveClip(1);
+clips.addEventListener('scroll',updateClips,{passive:true});
+window.addEventListener('resize',updateClips);
+updateClips();
 for(const film of films){
  const box=document.createElement('div'), btn=document.createElement('button');
  box.className='frame';film.before(box);box.append(film,btn);
@@ -65,16 +75,15 @@ for(const film of films){
  btn.setAttribute('aria-label','Play '+film.getAttribute('aria-label'));
  film.controls=false;
  btn.onclick=()=>{film.controls=true;film.play().catch(()=>{film.controls=true;btn.hidden=true})};
- film.addEventListener('play',()=>{btn.hidden=true;hero.pause()});
+ film.addEventListener('play',()=>{btn.hidden=true;});
  film.addEventListener('ended',()=>{btn.hidden=false;film.controls=false});
 }
 if('IntersectionObserver' in window){
  const watcher=new IntersectionObserver(entries=>entries.forEach(entry=>{
- if(entry.target===hero){if(!entry.isIntersecting)hero.pause();else if(automatic&&[...films].every(f=>f.paused))startHero()}
- else if(entry.isIntersecting){entry.target.classList.add('inview');watcher.unobserve(entry.target)}
+ if(entry.isIntersecting){entry.target.classList.add('inview');watcher.unobserve(entry.target)}
  }),{threshold:.08});
- watcher.observe(hero);document.querySelectorAll('.section-head,.service,.quote-copy').forEach(el=>watcher.observe(el));
-}else if(automatic)startHero();
+ document.querySelectorAll('.section-head,.service,.quote-copy').forEach(el=>watcher.observe(el));
+}
 const guide=byId('guide'), aim=byId('aim'), state=byId('state'), advice=byId('advice');
 const quoteIssues=byId('condition');
 const boxes=root=>[...root.querySelectorAll('input[type=checkbox]')];

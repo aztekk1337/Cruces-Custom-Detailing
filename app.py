@@ -24,14 +24,14 @@ def embed_page():
     });
     """
     html = html.replace("Private website concept", "Website concept").replace("Private design concept", "Design concept")
-    for asset in ("hero.webp", "before.webp", "after.webp"):
-        uri = "data:image/webp;base64," + b64encode((root / "assets" / asset).read_bytes()).decode("ascii")
-        css = css.replace("assets/" + asset, uri)
-    for number in range(1, 5):
-        for ext, mime in (("webp", "image/webp"), ("mp4", "video/mp4")):
-            path = f"assets/reel{number}.{ext}"
-            data = b64encode((root / path).read_bytes()).decode("ascii")
-            html = html.replace(path, f"data:{mime};base64,{data}")
+    for asset in (root / "assets").iterdir():
+        path = "assets/" + asset.name
+        if path not in html and path not in css:
+            continue
+        mime = "video/mp4" if asset.suffix == ".mp4" else "image/webp"
+        data = f"data:{mime};base64," + b64encode(asset.read_bytes()).decode("ascii")
+        html = html.replace(path, data)
+        css = css.replace(path, data)
     return html.replace('<link rel="stylesheet" href="style.css">', "<style>" + css + "</style>").replace('<script src="app.js" defer></script>', "").replace("</body>", "<script>" + script + "</script></body>")
 
 st.html("""
@@ -56,3 +56,4 @@ html,body,#root,[data-testid="stAppViewContainer"],[data-testid="stMain"]{
 </style>
 """)
 st.iframe(embed_page(), height=900, alt="Cruces Custom Detailing website concept")
+

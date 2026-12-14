@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 <noscript><style>
-#motion,#menu,#guide button,#quote-form button,#comparison-range,.handle,label:has(#photos),#photoNote{display:none!important}
+#motion,#menu,#guide button,#quote-form button,.film-nav,label:has(#photos),#photoNote{display:none!important}
 .limited{grid-column:1/-1;color:var(--gold);line-height:1.5}
 .limited b{display:none}
 #guide:has(#aim [value=clean]:checked) .full,
@@ -40,37 +40,36 @@
 <header class="nav"><a href="#" class="brand"><span class="mark">CCD</span><span>CRUCES CUSTOM<br><small>DETAILING</small></span></a><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button><nav aria-label="Main navigation" id="links"><a href="#services">Services</a><a href="#transform">Our work</a><a href="#finder">Service finder</a><a href="#faq">FAQ</a></nav><a href="#quote" class="button compact">Get a quote</a></header>
 <main>
 <section class="hero">
-<video id="showcase" muted playsinline loop aria-hidden="true" poster="assets/reel4.webp"></video><div class="hero-inner">
+<img id="showcase" src="assets/sedan.webp" alt="Illustration of a polished black sedan in a detailing bay" fetchpriority="high"><div class="hero-inner">
 <p class="eyebrow">LAS CRUCES, NEW MEXICO</p>
 <h1>Full detailing<br><em>inside &amp; out.</em></h1>
 <p>From dusty floor mats to road grime on the doors, we give your whole vehicle the attention it needs.</p>
 <a class="filmLink" href="#services">Explore our services <span>↘</span></a>
 </div>
-<button id="motion" aria-label="Play background video">▶</button>
+
 </section>
 <section class="intro wrap" id="services">
 <div class="section-head"><div><p class="eyebrow">ABOUT CRUCES CUSTOM DETAILING</p><h2>More than a wash.</h2></div><p>We’re a Las Cruces team that specializes in full details. We start by asking what needs the most attention, inside and out. We also offer paint correction and ceramic coatings for drivers looking to restore or protect their finish.</p></div>
-<div class="cards">
-<article class="service"><div class="service-img detail"></div><div class="service-body"><h3>Full detailing</h3><p>Tell us where you need the most help, from pet hair in the seats to buildup on the wheels. We’ll tailor the detail to your vehicle.</p><a class="text-link" href="#quote" data-service="Full detail">Request a detailing quote</a></div></article>
+<p class="image-note">Cover and service images are AI illustrations. <a href="#transform">See our actual work ↓</a></p><div class="cards">
+<article class="service"><div class="service-img detail" role="img" aria-label="Detailing brush cleaning a dashboard vent"></div><div class="service-body"><h3>Full detailing</h3><p>Tell us where you need the most help, from pet hair in the seats to buildup on the wheels. We’ll tailor the detail to your vehicle.</p><a class="text-link" href="#quote" data-service="Full detail">Request a detailing quote</a></div></article>
 <article class="service"><div class="service-img correction"></div><div class="service-body"><h3>Paint correction</h3><p>Address visible swirls, haze and light imperfections to reveal a clearer, glossier finish.</p><a class="text-link" href="#quote" data-service="Paint correction">Request a correction quote</a></div></article>
 <article class="service"><div class="service-img ceramic"></div><div class="service-body"><h3>Ceramic coatings</h3><p>Add gloss and help water bead off for easier washing. Coating won’t erase existing scratches.</p><a class="text-link" href="#quote" data-service="Ceramic coating">Request a coating quote</a></div></article>
 </div>
 </section>
 <section id="transform" class="wrap transform">
-<div class="section-head"><div><p class="eyebrow">CRUCES CUSTOM DETAILING</p><h2>Our work <em>in motion.</em></h2></div><p>Watch the inspection light move across the paint, then see the finish out on the street.</p></div>
-<div class="reels">
-<figure><video controls playsinline muted preload="none" aria-label="Paint correction under the lights, silent video" poster="assets/reel4.webp" src="assets/reel4.mp4"></video><figcaption>Paint correction under the lights<span>0:33</span></figcaption></figure>
-<figure><video controls playsinline muted preload="none" aria-label="Black pickup in the sun, silent video" poster="assets/reel3.webp" src="assets/reel3.mp4"></video><figcaption>Black pickup in the sun<span>0:03</span></figcaption></figure>
-<figure><video controls playsinline muted preload="none" aria-label="Silver SUV walkaround, silent video" poster="assets/reel1.webp" src="assets/reel1.mp4"></video><figcaption>Silver SUV walkaround<span>0:03</span></figcaption></figure>
-<figure><video controls playsinline muted preload="none" aria-label="Coupe in the shop, silent video" poster="assets/reel2.webp" src="assets/reel2.mp4"></video><figcaption>Coupe in the shop<span>0:03</span></figcaption></figure>
-</div></section>
+<div class="cabin-story"><div><p class="eyebrow">INTERIOR DETAILING</p><h2>A closer look at the <em>cargo area.</em></h2><p>See the same SUV before and after interior detailing. The lighting and camera angle differ between shots.</p><a class="text-link" data-service="Full detail" href="#quote">Request a full detail</a></div>
+<div class="pair"><figure><figcaption>Before</figcaption><img src="assets/cargo-before.webp" alt="Dirt and debris on the SUV cargo carpet"></figure><figure><figcaption>After</figcaption><img src="assets/cargo-after.webp" alt="Cleaned cargo area in the same SUV"></figure></div></div></section>
 <section class="wrap transform">
-<div class="section-head"><div><p class="eyebrow">THE DIFFERENCE</p><h2>See the finish change.</h2></div><p>Compare hazy paint with a clear corrected finish.</p></div>
-<div class="comparison" id="comparison">
-<div class="compare-layer after"></div><div class="compare-layer before"></div><span class="tag before-tag">BEFORE</span><span class="tag after-tag">AFTER</span><span class="handle" aria-hidden="true"><b>‹ ›</b></span><input id="comparison-range" type="range" min="0" max="100" value="50" aria-label="Before and after comparison">
-</div>
-<p class="note">Illustration only. This comparison is not a client vehicle.</p>
-</section>
+<div class="section-head"><div><p class="eyebrow">CRUCES CUSTOM DETAILING</p><h2>Our work. <em>Real results.</em></h2></div><p>Explore a truck interior, an SUV detail and paint inspection footage from Cruces Custom Detailing.</p></div>
+<div class="film-nav"><button type="button" aria-label="Previous video" aria-controls="clips">‹</button><span aria-live="polite">1 / 6</span><button type="button" aria-label="Next video" aria-controls="clips">›</button></div>
+<div class="reels" id="clips">
+<figure><video controls playsinline muted preload="none" aria-label="Truck inside and out, silent video" poster="assets/reel5.webp" src="assets/reel5.mp4"></video><figcaption>Truck inside and out<span>0:22</span></figcaption></figure>
+<figure><video controls playsinline muted preload="none" aria-label="SUV interior and exterior, silent video" poster="assets/reel6.webp" src="assets/reel6.mp4"></video><figcaption>SUV interior and exterior<span>0:47</span></figcaption></figure>
+<figure><video controls playsinline muted preload="none" aria-label="Paint inspection &amp; finish, silent video" poster="assets/reel4.webp" src="assets/reel4.mp4"></video><figcaption>Paint inspection &amp; finish<span>0:33</span></figcaption></figure>
+<figure><video controls playsinline muted preload="none" aria-label="Black pickup in the sun, silent video" poster="assets/reel3.webp" src="assets/reel3.mp4"></video><figcaption>Black pickup in the sun<span>0:03</span></figcaption></figure>
+<figure><video controls playsinline muted preload="none" aria-label="Silver SUV in daylight, silent video" poster="assets/reel1.webp" src="assets/reel1.mp4"></video><figcaption>Silver SUV in daylight<span>0:03</span></figcaption></figure>
+<figure><video controls playsinline muted preload="none" aria-label="In the shop, silent video" poster="assets/reel2.webp" src="assets/reel2.mp4"></video><figcaption>In the shop<span>0:03</span></figcaption></figure>
+</div></section>
 <section id="finder" class="wrap finder">
 <div class="section-head"><div><p class="eyebrow">SERVICE FINDER</p><h2>What does your car <em>need?</em></h2></div><p>Choose a goal and tell us what needs attention. You can change the suggested service in the quote preview.</p></div>
 <form id="guide">
