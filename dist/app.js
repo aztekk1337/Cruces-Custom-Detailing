@@ -19,7 +19,7 @@ form.addEventListener("submit", event => {
     "CRUCES CUSTOM DETAILING — SAMPLE QUOTE REQUEST",
     "Service: " + service,
     "Vehicle: " + document.getElementById("vehicle").value,
-    "Main concern: " + document.getElementById("condition").value,
+    "Concerns: " + new FormData(form).getAll("concern").join(", "),
     ...(model ? ["Model: " + model] : []),
     ...(goals ? ["Goals: " + goals] : []),
     "Demo only. No request was sent. Pricing to be confirmed by the business."
@@ -76,26 +76,58 @@ if('IntersectionObserver' in window){
  watcher.observe(hero);document.querySelectorAll('.section-head,.service,.quote-copy').forEach(el=>watcher.observe(el));
 }else if(automatic)startHero();
 const guide=byId('guide'), aim=byId('aim'), state=byId('state'), advice=byId('advice');
+const quoteIssues=byId('condition');
+const boxes=root=>[...root.querySelectorAll('input[type=checkbox]')];
+function validateIssues(root){
+ const visible=boxes(root).filter(x=>!x.disabled);
+ visible[0].setCustomValidity(visible.some(x=>x.checked)?'':'Choose at least one concern or select Not sure yet.');
+}
+function filterIssues(){
+ const excluded={clean:['Paint','Care'],restore:['Inside','Outside','Care'],shield:['Inside','Outside'],combo:['Inside','Outside']}[aim.value]||[];
+ for(const box of boxes(state)){
+  const hide=excluded.some(group=>box.parentElement.classList.contains('c'+group));
+  box.setCustomValidity('');
+  box.disabled=box.parentElement.hidden=hide;
+  if(hide)box.checked=false;
+ }
+ validateIssues(state);
+}
+for(const root of [state,quoteIssues]){
+ root.addEventListener('change',({target})=>{
+  if(target.checked)for(const other of boxes(root)){
+   if(other!==target&&(other.dataset.key==='unsure'||target.dataset.key==='unsure'))other.checked=false;
+  }
+  validateIssues(root);
+ });
+ validateIssues(root);
+}
+filterIssues();
+aim.addEventListener('change',filterIssues);
 guide.onchange=()=>advice.hidden=true;
 guide.onsubmit=e=>{
  e.preventDefault();
- const needsCorrection = ['Light swirls / haze','Noticeable scratches / swirls'].includes(state.value);
- const service = {
-   'Refresh the interior and exterior': 'Full detail',
-   'Remove swirls and haze': 'Paint correction',
-   'Protect the finish': needsCorrection ? 'Correction + coating' : 'Ceramic coating',
-   'Correct and protect': 'Correction + coating'
- }[aim.value];
- const option = [...form.elements.service].find(input => input.value === service);
+ const selected=boxes(state).filter(x=>x.checked&&!x.disabled);
+ const has=group=>selected.some(x=>x.parentElement.classList.contains('c'+group));
+ const dirt=has('Inside')||has('Outside');
+ const paint=has('Paint'), protection=has('Care');
+ const inferred=dirt?(paint||protection?'Help me decide':'Full detail'):paint?(protection?'Correction + coating':'Paint correction'):protection?'Ceramic coating':'Help me decide';
+ const service={clean:'Full detail',restore:'Paint correction',shield:paint?'Correction + coating':'Ceramic coating',combo:'Correction + coating',help:inferred}[aim.value];
+ const option=[...form.elements.service].find(x=>x.value===service);
  advice.querySelector('strong').textContent=service;
  advice.querySelector('p').textContent={
-   'Full detail': 'Start with a full interior and exterior detail. Let us know which areas need extra attention. No coating is required.',
-   'Paint correction': 'Ask for a paint assessment to see which marks can be polished out safely. Deep scratches may need other work.',
-   'Ceramic coating': 'Ask about a coating for easier washing and a glossy finish. The detailer can check whether polishing is needed first.',
-   'Correction + coating': 'Start with a paint assessment. Polishing can reduce visible swirls before a coating protects the prepared finish.'
+ 'Help me decide':'Share your concerns with the detailer before choosing a service. A photo can help show what needs attention.',
+ 'Full detail':'Start with a full interior and exterior detail. No coating is required.',
+ 'Paint correction':'Ask for a paint assessment. Deep scratches may need more than polishing.',
+ 'Ceramic coating':'Ask about a coating for easier washing and a glossy finish.',
+ 'Correction + coating':'Ask whether the paint needs polishing before a coating. Deep scratches may need other repairs.'
  }[service];
  advice.hidden=false;
- advice.querySelector('a').onclick=()=>{option.checked=true;byId('condition').value=state.value;byId('result').hidden=true};
+ advice.querySelector('a').onclick=()=>{
+  option.checked=true;
+  for(const box of boxes(quoteIssues))box.checked=selected.some(x=>x.value===box.value);
+  validateIssues(quoteIssues);
+  byId('result').hidden=true;
+ };
  advice.scrollIntoView({block:'center'});
 };
 const photos=byId('photos'), thumbs=byId('thumbs'), note=byId('photoNote');
@@ -117,3 +149,4 @@ form.addEventListener('submit',()=>{
  if(thumbs.childElementCount)byId('summary').textContent+='\nPhotos previewed locally: '+thumbs.childElementCount+' (not attached)';
  byId('result').scrollIntoView({block:'start'});
 });
+
