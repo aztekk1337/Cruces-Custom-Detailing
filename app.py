@@ -3,6 +3,14 @@ from base64 import b64encode
 from pathlib import Path
 import streamlit as st
 
+# Keep client preview files intact when the hosted demo is retired.
+PUBLIC_PREVIEW_ENABLED = False
+
+if not PUBLIC_PREVIEW_ENABLED:
+    st.set_page_config(page_title="Preview unavailable", layout="centered")
+    st.info("This preview is no longer available.")
+    st.stop()
+
 st.set_page_config(page_title="Cruces Custom Detailing | Website Concept", page_icon="✨", layout="wide", initial_sidebar_state="collapsed")
 st.set_option("client.toolbarMode", "minimal")
 
